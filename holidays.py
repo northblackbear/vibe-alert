@@ -10,6 +10,9 @@ def main():
     # 요청이 실패했으면(예: 404, 500) 여기서 오류를 냅니다
     response.raise_for_status()
 
+    # 서버에서 응답한 JSON 문자열을 그대로 출력합니다
+    print(response.text)
+
     # 응답(JSON)을 파이썬 리스트로 바꿉니다
     holidays = response.json()
 

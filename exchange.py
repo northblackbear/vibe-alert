@@ -15,11 +15,12 @@ CURRENCIES = [
 ]
 
 
-def get_rate(currency):
-    """통화 1단위가 몇 원(KRW)인지 API에서 가져옵니다."""
+def get_rate(currency, date=TARGET_DATE):
+    """통화 1단위가 몇 원(KRW)인지 API에서 가져옵니다. date=None이면 최신 환율을 받습니다."""
     url = f"{BASE_URL}/{currency}/KRW"
     # 날짜를 지정해서 요청하고, 10초 안에 응답이 없으면 포기합니다
-    response = requests.get(url, params={"date": TARGET_DATE}, timeout=10)
+    # (값이 None인 항목은 requests가 주소에 붙이지 않습니다)
+    response = requests.get(url, params={"date": date}, timeout=10)
     # 요청이 실패했으면(예: 404, 500) 여기서 오류를 냅니다
     response.raise_for_status()
     # 응답 예: {"date": "2026-12-11", "base": "USD", "quote": "KRW", "rate": 1380.5}
